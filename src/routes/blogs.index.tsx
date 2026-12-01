@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/PageHero";
-import { blogPosts, BLOG_PAGE_SIZE } from "@/lib/blog";
+import { blogPosts, BLOG_PAGE_SIZE, getSafeBlogImageUrl } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 import metallic from "@/assets/metallic-epoxy.jpg";
 
@@ -65,8 +65,9 @@ function BlogsPage() {
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <Link key={post.slug} to="/blogs/$slug" params={{ slug: post.slug }} className="group rounded-xl border border-border bg-card p-6 transition hover:border-primary">
+                  <img src={getSafeBlogImageUrl(post.imageUrl) ?? metallic} alt={post.imageAltText || post.title} loading="lazy" className="mb-5 aspect-[16/10] w-full rounded-lg object-cover" />
                   <h3 className="text-xl font-bold group-hover:text-primary">{post.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{post.description}</p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{post.metaDescription}</p>
                   <span className="mt-5 inline-block text-sm font-bold text-primary">Read article →</span>
                 </Link>
               ))}
