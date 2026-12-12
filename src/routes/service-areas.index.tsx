@@ -6,22 +6,22 @@ import { serviceAreas } from "@/lib/site";
 import { brandDescription, pageTitle } from "@/lib/seo";
 import hero from "@/assets/hero-garage.jpg";
 import { PageHero } from "@/components/PageHero";
+import { mainSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
-const PAGE_DESCRIPTION = brandDescription(
-  "Epoxy flooring service areas near Surrey, BC: Vancouver, Burnaby, Richmond, Coquitlam, Langley, Delta, White Rock, New Westminster and Abbotsford.",
-);
+const PAGE_DESCRIPTION = mainSeo["service-areas"].metaDescription;
 
 export const Route = createFileRoute("/service-areas/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: pageTitle("Epoxy Flooring Service Areas Near Surrey, BC") },
+      { title: mainSeo["service-areas"].metaTitle },
       {
         name: "description",
         content:
           PAGE_DESCRIPTION,
       },
-      { property: "og:title", content: pageTitle("Epoxy Flooring Service Areas Near Surrey, BC") },
+      { property: "og:title", content: mainSeo["service-areas"].metaTitle },
       {
         property: "og:description",
         content: PAGE_DESCRIPTION,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/service-areas/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.pacificfloorsandcoatings.ca/service-areas" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: pageTitle("Epoxy Flooring Service Areas Near Surrey, BC") },
+      { name: "twitter:title", content: mainSeo["service-areas"].metaTitle },
       {
         name: "twitter:description",
         content: PAGE_DESCRIPTION,
@@ -51,7 +51,8 @@ function ServiceAreasPage() {
           imageHeight={838}
           imageAlt="Epoxy garage flooring in Surrey, BC"
           eyebrow="Local service areas"
-          title="Epoxy Flooring Service Areas Near Surrey, BC"
+          title={mainSeo["service-areas"].heading}
+          description={<>{mainSeo["service-areas"].paras.map((para) => (<span key={para} className="block"><RichText text={para} /></span>))}</>}
         >
           <ul className="mt-8 space-y-4 text-sm text-muted-foreground font-medium">
             <li>

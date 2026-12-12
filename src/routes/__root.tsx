@@ -12,6 +12,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { brandDescription } from "../lib/seo";
 import { FloatingContactMenu } from "../components/FloatingContactMenu";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -159,6 +160,7 @@ function RootShell({ children }: { children: ReactNode }) {
           </span>
         </a>
         <FloatingContactMenu />
+        <Toaster position="top-center" richColors closeButton />
         <Scripts />
       </body>
     </html>

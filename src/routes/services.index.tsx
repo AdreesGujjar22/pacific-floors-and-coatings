@@ -9,11 +9,11 @@ import { brandDescription, pageTitle } from "@/lib/seo";
 import { serviceImage } from "@/lib/service-images";
 import metallic from "@/assets/metallic-epoxy.jpg";
 import { PageHero } from "@/components/PageHero";
+import { mainSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
-const TITLE = pageTitle("Epoxy Flooring Services in Surrey, BC");
-const DESCRIPTION = brandDescription(
-  "Epoxy flooring services in Surrey, BC: garage, commercial, industrial, metallic and flake epoxy, plus floor repair, installation and replacement.",
-);
+const TITLE = mainSeo["services"].metaTitle;
+const DESCRIPTION = mainSeo["services"].metaDescription;
 
 export const Route = createFileRoute("/services/")({
   staticData: { sitemap: true },
@@ -82,7 +82,7 @@ function ServicesPage() {
           imageAlt="Metallic epoxy flooring finish"
           eyebrow="Our services"
           title="Epoxy Flooring Services in Surrey, BC"
-          description={<>Explore flooring repair, installation, maintenance, and replacement, alongside epoxy flooring and commercial coating systems across Surrey and Metro Vancouver.</>}
+          description={<>{mainSeo["services"].paras.map((para) => (<span key={para} className="block"><RichText text={para} /></span>))}</>}
         />
 
         <section className="mx-auto grid max-w-[1170px] gap-6 px-5 pb-14 pt-14 sm:grid-cols-2 lg:grid-cols-3">

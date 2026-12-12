@@ -6,22 +6,22 @@ import installer from "@/assets/installer.jpg";
 import flake from "@/assets/flake-epoxy.jpg";
 import { PageHero } from "@/components/PageHero";
 import { brandDescription, pageTitle } from "@/lib/seo";
+import { mainSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
-const PAGE_DESCRIPTION = brandDescription(
-  "About our epoxy flooring company in Surrey, BC. Meet the team behind careful slab prep and durable garage, commercial and industrial floor coatings.",
-);
+const PAGE_DESCRIPTION = mainSeo["about"].metaDescription;
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: pageTitle("Epoxy Flooring Company in Surrey, BC") },
+      { title: mainSeo["about"].metaTitle },
       {
         name: "description",
         content:
           PAGE_DESCRIPTION,
       },
-      { property: "og:title", content: pageTitle("Epoxy Flooring Company in Surrey, BC") },
+      { property: "og:title", content: mainSeo["about"].metaTitle },
       {
         property: "og:description",
         content: PAGE_DESCRIPTION,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.pacificfloorsandcoatings.ca/about" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: pageTitle("Epoxy Flooring Company in Surrey, BC") },
+      { name: "twitter:title", content: mainSeo["about"].metaTitle },
       {
         name: "twitter:description",
         content: PAGE_DESCRIPTION,
@@ -52,7 +52,7 @@ function About() {
           imageAlt="Pacific Floors and Coatings installer preparing a floor"
           eyebrow="Get to know Pacific Floors and Coatings"
           title="Epoxy Flooring Company in Surrey, BC"
-          description={<>We provide epoxy flooring and concrete coating services for homeowners and businesses across Surrey, BC and Metro Vancouver. Built on quality work and clear communication, we make upgrading your floors a stress-free experience.</>}
+          description={<>{mainSeo["about"].paras.map((para) => (<span key={para} className="block [&:not(:first-child)]:mt-4"><RichText text={para} /></span>))}</>}
         />
 
         <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 pt-14 md:grid-cols-2 text-pretty">

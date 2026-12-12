@@ -8,6 +8,8 @@ import { findService, findServiceArea, serviceAreas, sameAs, site, SITE_URL } fr
 import { brandDescription, pageTitle } from "@/lib/seo";
 import { serviceImage } from "@/lib/service-images";
 import { servicePageCopy } from "@/lib/content";
+import { serviceSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
 export const Route = createFileRoute("/services/$slug")({
   staticData: { sitemap: true },
@@ -21,10 +23,11 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Service Not Found | Pacific Floors and Coatings" }] };
     }
     const { service } = loaderData;
-    const title = pageTitle(`${service.title} in Surrey, BC`);
+    const seo = serviceSeo[service.slug];
+    const title = seo?.metaTitle ?? pageTitle(`${service.title} in Surrey, BC`);
     const surrey = findServiceArea("surrey")!;
     const copy = servicePageCopy(service.slug, surrey);
-    const description = brandDescription(copy ? copy.meta : `${service.title} in Surrey, BC: ${service.short}`);
+    const description = seo?.metaDescription ?? brandDescription(copy ? copy.meta : `${service.title} in Surrey, BC: ${service.short}`);
     const url = `${SITE_URL}/services/${params.slug}`;
 
     return {
@@ -122,6 +125,7 @@ export const Route = createFileRoute("/services/$slug")({
 
 function ServiceDetail() {
   const { service } = Route.useLoaderData();
+  const seo = serviceSeo[service.slug];
   const surrey = findServiceArea("surrey")!;
   const copy = servicePageCopy(service.slug, surrey);
   const faqs = copy?.faqs ?? service.faqs;
@@ -145,11 +149,21 @@ function ServiceDetail() {
               <div>
                 <p className="eyebrow">{service.title} · Surrey, BC</p>
                 <h1 className="mt-3 text-4xl font-black leading-tight sm:text-[44px]">
-                  {service.title} in Surrey, BC
+                  {seo?.heading ?? `${service.title} in Surrey, BC`}
                 </h1>
-                <p className="mt-5 leading-7 text-muted-foreground">{copy?.lead ?? service.intro}</p>
-                <p className="mt-4 leading-7 text-muted-foreground">{copy?.detail}</p>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">{copy?.secondary}</p>
+                {seo ? (
+                  seo.paras.map((para) => (
+                    <p key={para} className="mt-5 leading-7 text-muted-foreground">
+                      <RichText text={para} />
+                    </p>
+                  ))
+                ) : (
+                  <>
+                    <p className="mt-5 leading-7 text-muted-foreground">{copy?.lead ?? service.intro}</p>
+                    <p className="mt-4 leading-7 text-muted-foreground">{copy?.detail}</p>
+                    <p className="mt-4 text-sm leading-6 text-muted-foreground">{copy?.secondary}</p>
+                  </>
+                )}
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
                     href={site.phoneHref}
