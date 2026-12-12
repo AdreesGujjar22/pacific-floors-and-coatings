@@ -6,22 +6,22 @@ import { brandDescription, pageTitle } from "@/lib/seo";
 import { reviews } from "@/lib/reviews";
 import metallic from "@/assets/metallic-epoxy.jpg";
 import { PageHero } from "@/components/PageHero";
+import { mainSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
-const PAGE_DESCRIPTION = brandDescription(
-  "Epoxy flooring reviews in Surrey, BC from local homeowners and businesses. See what customers say about our garage and commercial floor coatings.",
-);
+const PAGE_DESCRIPTION = mainSeo["reviews"].metaDescription;
 
 export const Route = createFileRoute("/reviews")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: pageTitle("Epoxy Flooring Reviews in Surrey, BC") },
+      { title: mainSeo["reviews"].metaTitle },
       {
         name: "description",
         content:
           PAGE_DESCRIPTION,
       },
-      { property: "og:title", content: pageTitle("Epoxy Flooring Reviews in Surrey, BC") },
+      { property: "og:title", content: mainSeo["reviews"].metaTitle },
       {
         property: "og:description",
         content: PAGE_DESCRIPTION,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/reviews")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.pacificfloorsandcoatings.ca/reviews" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: pageTitle("Epoxy Flooring Reviews in Surrey, BC") },
+      { name: "twitter:title", content: mainSeo["reviews"].metaTitle },
       {
         name: "twitter:description",
         content: PAGE_DESCRIPTION,
@@ -58,7 +58,7 @@ function Reviews() {
           imageAlt="Metallic epoxy flooring project"
           eyebrow="Real results, real feedback"
           title="Epoxy Flooring Reviews in Surrey, BC"
-          description={<>Feedback from homeowners and businesses across Surrey and Metro Vancouver who chose Pacific Floors and Coatings.</>}
+          description={<>{mainSeo["reviews"].paras.map((para) => (<span key={para} className="block [&:not(:first-child)]:mt-4"><RichText text={para} /></span>))}</>}
         />
 
         <section className="mx-auto grid max-w-6xl gap-5 px-4 pb-16 pt-14 md:grid-cols-2 text-pretty">

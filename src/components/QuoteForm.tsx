@@ -1,14 +1,63 @@
 import { useState, type FormEvent } from "react";
-import { services } from "@/lib/site";
+import { toast } from "sonner";
+import { services, site } from "@/lib/site";
+import { EmailNotConfiguredError, sendInquiry } from "@/lib/emailjs";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 
-export function QuoteForm({ heading = "Reach out for a Free Quote!" }: { heading?: string }) {
+export function QuoteForm({
+  heading = "Reach out for a Free Quote!",
+  formName = "Free Quote Form",
+}: {
+  heading?: string;
+  formName?: string;
+}) {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    if (sending) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    // Honeypot: real visitors never fill this hidden field.
+    if (String(data.get("website") ?? "").trim()) {
+      setSent(true);
+      return;
+    }
+    const get = (key: string) => String(data.get(key) ?? "").trim();
+    const serviceValue = get("service");
+    const serviceTitle = services.find((s) => s.slug === serviceValue)?.title ?? (serviceValue === "other" ? "Something else" : "");
+
+    setSending(true);
+    try {
+      await sendInquiry(
+        formName,
+        [
+          { label: "Name", value: get("name") },
+          { label: "Phone", value: get("phone") },
+          { label: "Email", value: get("email") },
+          { label: "Service type", value: serviceTitle },
+          { label: "Page", value: typeof window !== "undefined" ? window.location.href : "" },
+        ],
+        get("email"),
+      );
+      toast.success("Thanks! Your request was sent.", {
+        description: "We usually reply within one business day.",
+      });
+      form.reset();
+      setSent(true);
+    } catch (error) {
+      console.error("Inquiry email failed:", error);
+      toast.error(
+        error instanceof EmailNotConfiguredError
+          ? "The form is not set up yet. Please call us instead."
+          : "Sorry, your request could not be sent.",
+        { description: `Please try again, or call us at ${site.phone}.` },
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   const field =
@@ -20,25 +69,29 @@ export function QuoteForm({ heading = "Reach out for a Free Quote!" }: { heading
       {sent ? (
         <div className="mt-4 rounded-xl border border-border bg-primary/10 p-4">
           <p className="text-sm font-medium text-slate-900">
-            Thanks! Your request was received.
+            Thanks! Your request was sent.
           </p>
           <p className="mt-2 text-xs text-slate-600">
             We usually reply within one business day.
           </p>
         </div>
       ) : (
-        <form className="mt-5 grid gap-x-3 gap-y-4 sm:grid-cols-2" onSubmit={onSubmit}>
+        <form className="relative mt-5 grid gap-x-3 gap-y-4 sm:grid-cols-2" onSubmit={onSubmit}>
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="qf-website">Leave this field empty</label>
+            <input id="qf-website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           <div>
             <label className="eyebrow" htmlFor="qf-name">Name</label>
-            <input id="qf-name" name="name" required placeholder="Your name" className={`mt-1 ${field}`} />
+            <input id="qf-name" name="name" required autoComplete="name" placeholder="Your name" className={`mt-1 ${field}`} />
           </div>
           <div>
             <label className="eyebrow" htmlFor="qf-phone">Phone</label>
-            <input id="qf-phone" name="phone" type="tel" required placeholder="(236) 555-0123" className={`mt-1 ${field}`} />
+            <input id="qf-phone" name="phone" type="tel" required autoComplete="tel" placeholder="(236) 555-0123" className={`mt-1 ${field}`} />
           </div>
           <div>
             <label className="eyebrow" htmlFor="qf-email">Email</label>
-            <input id="qf-email" name="email" type="email" required placeholder="you@email.com" className={`mt-1 ${field}`} />
+            <input id="qf-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" className={`mt-1 ${field}`} />
           </div>
           <div>
             <label className="eyebrow" htmlFor="qf-service">Service type</label>
@@ -59,9 +112,11 @@ export function QuoteForm({ heading = "Reach out for a Free Quote!" }: { heading
           </p>
           <Button
             type="submit"
+            disabled={sending}
+            aria-busy={sending}
             className="sm:col-span-2 h-auto py-3.5 text-xs font-bold uppercase tracking-wider"
           >
-            Get My Free Quote
+            {sending ? "Sending..." : "Get My Free Quote"}
           </Button>
         </form>
       )}

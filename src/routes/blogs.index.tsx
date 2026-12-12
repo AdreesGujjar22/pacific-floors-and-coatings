@@ -6,8 +6,10 @@ import { PageHero } from "@/components/PageHero";
 import { blogPosts, BLOG_PAGE_SIZE, getSafeBlogImageUrl } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 import metallic from "@/assets/metallic-epoxy.jpg";
+import { mainSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
-const description = "Explore the Pacific Floors And Coatings blog for flooring and epoxy coating articles.";
+const description = mainSeo["blog"].metaDescription;
 
 export const Route = createFileRoute("/blogs/")({
   staticData: { sitemap: true },
@@ -24,7 +26,7 @@ export const Route = createFileRoute("/blogs/")({
   head: ({ loaderData }) => {
     const page = loaderData?.page ?? 1;
     const url = `${SITE_URL}/blogs${page > 1 ? `?page=${page}` : ""}`;
-    const title = `${page > 1 ? `Blog - Page ${page}` : "Blog"} | Pacific Floors And Coatings`;
+    const title = page > 1 ? `Blog - Page ${page} | Pacific Floors And Coatings` : mainSeo["blog"].metaTitle;
     return {
       meta: [
         { title },
@@ -56,7 +58,7 @@ function BlogsPage() {
         <div className="mx-auto max-w-[1170px] px-5 pt-10">
           <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Blogs", href: "/blogs" }]} />
         </div>
-        <PageHero image={metallic} imageWidth={800} imageHeight={1200} eyebrow="Pacific Floors And Coatings" title="Blog" />
+        <PageHero image={metallic} imageWidth={800} imageHeight={1200} eyebrow="Pacific Floors And Coatings" title={mainSeo["blog"].heading} description={<>{mainSeo["blog"].paras.map((para) => (<span key={para} className="block"><RichText text={para} /></span>))}<ul className="mt-3 list-disc space-y-1 pl-5">{(mainSeo["blog"].bullets ?? []).map((item) => (<li key={item}>{item}</li>))}</ul></>} />
         <section className="mx-auto max-w-[1170px] px-5 py-16">
           <h2 className="text-2xl font-black">Articles</h2>
           {posts.length === 0 ? (

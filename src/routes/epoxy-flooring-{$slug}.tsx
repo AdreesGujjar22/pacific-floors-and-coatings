@@ -13,6 +13,8 @@ import {
 import { brandDescription, pageTitle } from "@/lib/seo";
 import { areaCopy, areaSecondarySentence, neighbourhoodCopy } from "@/lib/content";
 import hero from "@/assets/hero-garage.jpg";
+import { areaSeo, neighbourhoodSeo } from "@/lib/seo-pages";
+import { RichText } from "@/components/RichText";
 
 const BASE = "https://www.pacificfloorsandcoatings.ca";
 
@@ -31,8 +33,9 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
     }
     const { area, neighbourhood } = loaderData;
     const locationName = neighbourhood ? `${neighbourhood.name}, ${area.name}` : area.name;
-    const title = pageTitle(`Epoxy Flooring in ${locationName}, BC`);
-    const description = brandDescription(
+    const seo = neighbourhood ? neighbourhoodSeo[neighbourhood.slug] : areaSeo[area.slug];
+    const title = seo?.metaTitle ?? pageTitle(`Epoxy Flooring in ${locationName}, BC`);
+    const description = seo?.metaDescription ?? brandDescription(
       neighbourhood
         ? `Epoxy flooring in ${neighbourhood.name}, ${area.name}, BC for garages, basements and shops. Metallic, flake and solid floors.`
         : `Epoxy flooring in ${area.name}, BC for garages, basements, shops and warehouses. Metallic, flake and solid epoxy floor coatings.`,
@@ -120,6 +123,7 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
 
 function AreaPage() {
   const { area, neighbourhood } = Route.useLoaderData();
+  const seo = neighbourhood ? neighbourhoodSeo[neighbourhood.slug] : areaSeo[area.slug];
   const locationName = neighbourhood ? `${neighbourhood.name}, ${area.name}` : area.name;
   const areaNeighbourhoods = serviceNeighbourhoods.filter((item) => item.area.slug === area.slug);
   const ac = areaCopy[area.slug];
@@ -149,13 +153,23 @@ function AreaPage() {
           <div className="relative z-10 mx-auto grid max-w-[1170px] gap-10 px-5 py-16 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
               <p className="eyebrow">Epoxy flooring contractor · {locationName}, BC</p>
-              <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Epoxy Flooring in {locationName}, BC</h1>
-              <p className="mt-5 text-muted-foreground">
-                {nbCopy ? `${nbCopy.intro} ${nbCopy.detail}` : ac?.intro ?? area.blurb}
-              </p>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                {nbCopy ? `${nbCopy.secondary} ${nbCopy.nearby}` : `${ac?.local}. ${areaSecondarySentence(area.slug)}`}
-              </p>
+              <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">{seo?.heading ?? `Epoxy Flooring in ${locationName}, BC`}</h1>
+              {seo ? (
+                seo.paras.map((para) => (
+                  <p key={para} className="mt-5 text-muted-foreground">
+                    <RichText text={para} />
+                  </p>
+                ))
+              ) : (
+                <>
+                  <p className="mt-5 text-muted-foreground">
+                    {nbCopy ? `${nbCopy.intro} ${nbCopy.detail}` : ac?.intro ?? area.blurb}
+                  </p>
+                  <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                    {nbCopy ? `${nbCopy.secondary} ${nbCopy.nearby}` : `${ac?.local}. ${areaSecondarySentence(area.slug)}`}
+                  </p>
+                </>
+              )}
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href={site.phoneHref} className="rounded-md bg-primary px-6 py-3 text-xs font-bold text-primary-foreground">
                   Call {site.phone}
