@@ -82,7 +82,7 @@ function Contact() {
               <li>
                 <span className="eyebrow block">Address</span>
                 <address itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="text-base font-bold text-muted-foreground not-italic">
-                  <span itemProp="streetAddress">7304 138 Street</span>,{" "}
+                  <span itemProp="streetAddress">7304 138 St</span>,{" "}
                   <span itemProp="addressLocality">Surrey</span>,{" "}
                   <span itemProp="addressRegion">BC</span>{" "}
                   <span itemProp="postalCode">V3W 5H2</span>,{" "}

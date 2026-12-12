@@ -68,7 +68,7 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
             openingHoursSpecification: [site.businessHours.schema],
             address: {
               "@type": "PostalAddress",
-              streetAddress: "7304 138 Street",
+              streetAddress: "7304 138 St",
               addressLocality: "Surrey",
               addressRegion: "BC",
               postalCode: "V3W 5H2",

@@ -5,7 +5,7 @@ export const site = {
   phone: "(236) 878-3386",
   phoneHref: "tel:+12368783386",
   email: "pacificfloorsandcoatings@gmail.com",
-  address: "7304 138 Street, Surrey, BC V3W 5H2, Canada",
+  address: "7304 138 St, Surrey, BC V3W 5H2, Canada",
   businessHours: {
     text: "Daily: 6:00 AM – 10:00 PM",
     schema: {
@@ -16,8 +16,8 @@ export const site = {
     },
   },
   mapEmbed:
-    "https://www.google.com/maps?q=Pacific%20Floors%20and%20Coatings%2C%207304%20138%20Street%2C%20Surrey%2C%20BC%20V3W%205H2%2C%20Canada&output=embed",
-  mapLink: "https://maps.google.com/?q=Pacific+Floors+and+Coatings,+7304+138+Street,+Surrey,+BC+V3W+5H2",
+    "https://www.google.com/maps?q=Pacific%20Floors%20and%20Coatings%2C%207304%20138%20St%2C%20Surrey%2C%20BC%20V3W%205H2%2C%20Canada&output=embed",
+  mapLink: "https://maps.google.com/?q=Pacific+Floors+and+Coatings,+7304+138+St,+Surrey,+BC+V3W+5H2,+Canada",
   socials: {
     tiktok: "https://www.tiktok.com/@pacificfloorsandcoatings?is_from_webapp=1&sender_device=pc",
     instagram: "https://www.instagram.com/pacificfloorsandcoatings",

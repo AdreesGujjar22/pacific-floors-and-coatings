@@ -75,7 +75,7 @@ export const Route = createFileRoute("/services-in/$citySlug/$serviceSlug")({
               url: SITE_URL,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "7304 138 Street",
+                streetAddress: "7304 138 St",
                 addressLocality: "Surrey",
                 addressRegion: "BC",
                 postalCode: "V3W 5H2",
