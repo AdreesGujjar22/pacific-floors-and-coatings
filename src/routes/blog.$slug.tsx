@@ -7,7 +7,7 @@ import { site, SITE_URL } from "@/lib/site";
 import metallic from "@/assets/metallic-epoxy.jpg";
 
 export const Route = createFileRoute("/blog/$slug")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const index = blogPosts.findIndex((post) => post.slug === params.slug);
     if (index === -1) throw notFound();
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const { post } = loaderData;
     const title = `${post.metaTitle || post.title} | Pacific Floors And Coatings`;
     const imageUrl = getSafeBlogImageUrl(post.imageUrl) ?? metallic;
-    const url = `${SITE_URL}/blogs/${post.slug}`;
+    const url = `${SITE_URL}/blog/${post.slug}`;
     return {
       meta: [
         { title },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/blog/$slug")({
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
-        { type: "application/ld+json", children: JSON.stringify(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Blogs", href: "/blogs" }, { label: post.title, href: `/blogs/${post.slug}` }])) },
+        { type: "application/ld+json", children: JSON.stringify(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Blogs", href: "/blog" }, { label: post.title, href: `/blog/${post.slug}` }])) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.metaDescription, image: imageUrl, url, publisher: { "@type": "Organization", name: site.name, url: SITE_URL } }) },
       ],
     };
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/blog/$slug")({
       <Header />
       <main className="mx-auto max-w-3xl px-5 py-24 text-center">
         <h1 className="text-3xl font-black">Article not found</h1>
-        <Link to="/blogs" className="mt-6 inline-block text-primary">View the blog →</Link>
+        <Link to="/blog" className="mt-6 inline-block text-primary">View the blog →</Link>
       </main>
       <Footer />
     </>
@@ -59,7 +59,7 @@ function BlogPostPage() {
     <>
       <Header />
       <main className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
-        <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Blogs", href: "/blogs" }, { label: post.title }]} />
+        <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Blogs", href: "/blog" }, { label: post.title }]} />
         <article className="mt-10">
           <h1 className="text-4xl font-black leading-tight sm:text-5xl">{post.title}</h1>
           <img src={getSafeBlogImageUrl(post.imageUrl) ?? metallic} alt={post.imageAltText || post.title} className="mt-8 max-h-[32rem] w-full rounded-xl object-cover" />

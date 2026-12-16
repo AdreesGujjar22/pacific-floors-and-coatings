@@ -22,11 +22,11 @@ export const Route = createFileRoute("/sitemap.xml")({
         const router = await getRouterInstance();
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
 
-        const blogRouteId = "/blogs/$slug";
+        const blogRouteId = "/blog/$slug";
         if (isSitemapRouteIncluded(router.routesById[blogRouteId])) {
           for (const post of blogPosts) {
             const location = router.buildLocation({
-              to: "/blogs/$slug",
+              to: "/blog/$slug",
               params: { slug: post.slug },
               search: () => ({}),
               hash: "",

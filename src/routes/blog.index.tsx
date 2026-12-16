@@ -12,7 +12,7 @@ import { RichText } from "@/components/RichText";
 const description = mainSeo["blog"].metaDescription;
 
 export const Route = createFileRoute("/blog/")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>) => ({
     page: search.page === undefined ? undefined : Number(search.page),
   }),
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/blog/")({
   },
   head: ({ loaderData }) => {
     const page = loaderData?.page ?? 1;
-    const url = `${SITE_URL}/blogs${page > 1 ? `?page=${page}` : ""}`;
+    const url = `${SITE_URL}/blog${page > 1 ? `?page=${page}` : ""}`;
     const title = page > 1 ? `Blog - Page ${page} | Pacific Floors And Coatings` : mainSeo["blog"].metaTitle;
     return {
       meta: [
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/blog/")({
       links: [{ rel: "canonical", href: url }],
       scripts: [{
         type: "application/ld+json",
-        children: JSON.stringify(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Blog", href: "/blogs" }])),
+        children: JSON.stringify(breadcrumbSchema([{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }])),
       }],
     };
   },
@@ -56,7 +56,7 @@ function BlogPage() {
       <Header />
       <main>
         <div className="mx-auto max-w-[1170px] px-5 pt-10">
-          <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blogs" }]} />
+          <Breadcrumbs crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }]} />
         </div>
         <PageHero image={metallic} imageWidth={800} imageHeight={1200} eyebrow="Pacific Floors And Coatings" title={mainSeo["blog"].heading} description={<>{mainSeo["blog"].paras.map((para) => (<span key={para} className="block"><RichText text={para} /></span>))}<ul className="mt-3 list-disc space-y-1 pl-5">{(mainSeo["blog"].bullets ?? []).map((item) => (<li key={item}>{item}</li>))}</ul></>} />
         <section className="mx-auto max-w-[1170px] px-5 py-16">
@@ -66,7 +66,7 @@ function BlogPage() {
           ) : (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
-                <Link key={post.slug} to="/blogs/$slug" params={{ slug: post.slug }} className="group rounded-xl border border-border bg-card p-6 transition hover:border-primary">
+                <Link key={post.slug} to="/blog/$slug" params={{ slug: post.slug }} className="group rounded-xl border border-border bg-card p-6 transition hover:border-primary">
                   <img src={getSafeBlogImageUrl(post.imageUrl) ?? metallic} alt={post.imageAltText || post.title} loading="lazy" className="mb-5 aspect-[16/10] w-full rounded-lg object-cover" />
                   <h3 className="text-xl font-bold group-hover:text-primary">{post.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">{post.metaDescription}</p>
@@ -77,9 +77,9 @@ function BlogPage() {
           )}
           {totalPages > 1 && (
             <nav aria-label="Blog pagination" className="mt-10 flex flex-wrap items-center gap-3 text-sm font-semibold">
-              {page > 1 && <Link to="/blogs" search={{ page: page === 2 ? undefined : page - 1 }} className="rounded-md border border-border px-4 py-2 hover:border-primary">← Previous</Link>}
+              {page > 1 && <Link to="/blog" search={{ page: page === 2 ? undefined : page - 1 }} className="rounded-md border border-border px-4 py-2 hover:border-primary">← Previous</Link>}
               <span aria-current="page" className="px-2 text-muted-foreground">Page {page} of {totalPages}</span>
-              {page < totalPages && <Link to="/blogs" search={{ page: page + 1 }} className="rounded-md border border-border px-4 py-2 hover:border-primary">Next →</Link>}
+              {page < totalPages && <Link to="/blog" search={{ page: page + 1 }} className="rounded-md border border-border px-4 py-2 hover:border-primary">Next →</Link>}
             </nav>
           )}
         </section>

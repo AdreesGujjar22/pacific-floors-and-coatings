@@ -62,7 +62,7 @@ function normalizeSlug(value, rowNumber) {
       throw new Error(`Row ${rowNumber} has an invalid URL in "Slug (URL)": "${value}".`);
     }
   }
-  return path.replace(/^\/+|\/+$/g, "").replace(/^blogs\//i, "");
+  return path.replace(/^\/+|\/+$/g, "").replace(/^blogs?\//i, "");
 }
 
 async function syncBlogs() {
@@ -91,7 +91,7 @@ async function syncBlogs() {
       const imageUrl = row[positions["Image URL"]]?.trim() || "";
 
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-        throw new Error(`Row ${rowNumber} has an invalid slug URL "${slugValue}". Use a slug, /blogs/slug, or a full blog URL with lowercase letters, numbers, and hyphens.`);
+        throw new Error(`Row ${rowNumber} has an invalid slug URL "${slugValue}". Use a slug, /blog/slug, or a full blog URL with lowercase letters, numbers, and hyphens.`);
       }
       if (slugs.has(slug)) throw new Error(`The slug "${slug}" is repeated in the spreadsheet.`);
       slugs.add(slug);
