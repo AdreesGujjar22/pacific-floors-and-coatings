@@ -14,7 +14,7 @@ export type BlogPost = {
 export const blogPosts = blogData as BlogPost[];
 export const BLOG_PAGE_SIZE = 6;
 
-const safeHtmlTags = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "blockquote", "br", "hr"]);
+const safeHtmlTags = new Set(["a", "p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "b", "em", "i", "blockquote", "br", "hr"]);
 
 export function getSafeBlogImageUrl(value: string) {
   if (value.startsWith("/") && !value.startsWith("//") && !value.includes("\\")) return value;
@@ -33,6 +33,23 @@ export function sanitizeBlogHtml(html: string) {
     .replace(/<\/?([a-z][a-z0-9-]*)[^>]*>/gi, (tag, name: string) => {
       const normalizedName = name.toLowerCase();
       if (!safeHtmlTags.has(normalizedName)) return "";
-      return tag.startsWith("</") ? `</${normalizedName}>` : `<${normalizedName}>`;
+      if (tag.startsWith("</")) return `</${normalizedName}>`;
+      if (normalizedName !== "a") return `<${normalizedName}>`;
+
+      const attributes = tag.matchAll(/\s+([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g);
+      for (const attribute of attributes) {
+        if (attribute[1].toLowerCase() !== "href") continue;
+        const href = (attribute[2] ?? attribute[3] ?? attribute[4] ?? "").replace(/&amp;/gi, "&");
+        if (!href || /[\s\u0000-\u001f\u007f\\]/.test(href)) return "<a>";
+        try {
+          const url = new URL(href, "https://example.com/");
+          if (url.protocol !== "http:" && url.protocol !== "https:") return "<a>";
+        } catch {
+          return "<a>";
+        }
+        const escapedHref = href.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `<a href="${escapedHref}">`;
+      }
+      return "<a>";
     });
 }

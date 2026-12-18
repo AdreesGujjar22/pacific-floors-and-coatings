@@ -63,7 +63,7 @@ function BlogPostPage() {
         <article className="mt-10">
           <h1 className="text-4xl font-black leading-tight sm:text-5xl">{post.title}</h1>
           <img src={getSafeBlogImageUrl(post.imageUrl) ?? metallic} alt={post.imageAltText || post.title} className="mt-8 max-h-[32rem] w-full rounded-xl object-cover" />
-          <div className="blog-content mt-10 leading-7 text-muted-foreground [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-2" dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.contentHtml) }} />
+          <div className="blog-content mt-10 leading-7 text-muted-foreground [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mt-2 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:no-underline" dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.contentHtml) }} />
         </article>
         {(previous || next) && (
           <nav aria-label="Article navigation" className="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
