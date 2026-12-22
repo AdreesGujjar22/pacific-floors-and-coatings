@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # On Netlify, Nitro writes client assets to `dist` (not TanStack Start's usual
+  # `dist/client`) and the SSR function to `.netlify/functions-internal`.
+  publish = "dist"
